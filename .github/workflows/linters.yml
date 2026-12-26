@@ -31,5 +31,5 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-      - run: bin/rails db:prepare
+      - run: bin/rails db:create db:schema:load
       - run: bundle exec rspec
