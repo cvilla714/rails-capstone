@@ -1,24 +1,20 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title>Capstone</title>
+    <title>Sports Info</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
-
-    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
-    <%= stylesheet_pack_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
-    <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
+    <%= stylesheet_link_tag 'bootstrap.min', 'application' %>
+    <%= javascript_include_tag 'jquery.slim.min', 'bootstrap.bundle.min', 'rails-ujs', 'application', defer: true %>
   </head>
 
   <body>
-    <%= render :partial=> 'layouts/navbar' %>
-    <div class="container-fluid">
-      
-        <%= yield %>
-      
-    </div>
-    <%= render :partial=> 'layouts/footer' %>
+    <%= render 'layouts/navbar' %>
+    <main class="container-fluid py-3">
+      <% if notice %><p class="alert alert-info" role="status"><%= notice %></p><% end %>
+      <% if alert %><p class="alert alert-danger" role="alert"><%= alert %></p><% end %>
+      <%= yield %>
+    </main>
+    <%= render 'layouts/footer' %>
   </body>
 </html>
-
-

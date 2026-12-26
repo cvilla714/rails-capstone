@@ -1,5 +1,5 @@
 <div class="container">
-<div class="card forms">
+<div class="card form-card">
   <div class="card-header text-center bg-info">
     <h2>Sign up</h2>
   </div>
@@ -18,7 +18,8 @@
   </div>
 
   <div class="field form-group">
-    <%= f.password_field :password, autocomplete: "new-password",hidden:true,value:"password" %>
+    <%= f.label :password %> (at least <%= @minimum_password_length %> characters)<br />
+    <%= f.password_field :password, autocomplete: "new-password", required: true, minlength: @minimum_password_length, class: "form-control" %>
   </div>
 
   <div class="actions">

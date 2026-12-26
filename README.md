@@ -9,7 +9,7 @@
 > And each card displays the most recent article and the corresponding picture.
 
 ![screenshot](./app_screenshot.png)
-![screenshot](./app/assets/images/erd.png)
+![screenshot](./docs/erd.png)
 
 Additional description about the project and its features.
 
@@ -22,7 +22,7 @@ Additional description about the project and its features.
 
 ## Live Demo
 
-[Live Demo Link](https://enigmatic-bastion-06146.herokuapp.com/)
+[Live Demo Link](https://cosmel-sports-articles.vercel.app)
 
 ## Getting Started
 
@@ -37,41 +37,27 @@ To get a local copy up and running follow these simple example steps.
 
 ### Prerequisites
 
-- Ruby:2.7
-- Rails: 6.0.3.4
-- PostgreSQL: 12.5
+- Ruby 3.3 or newer
+- PostgreSQL
 
-### Install
+### Setup
 
-- Please run `bundle install` to install of the gems that are needed for the app to work
-
-### Setup the database
-
-- Please run ` rails db:create`
-- then run `rails db:migrate`
-- and finally run `rails db:seed`
+- Run `bin/setup`. It installs the gems, prepares the database and adds example articles
 
 ### Usage
 
-- In order to start the app , please run in your command line `rails server`. This will start the server
-- Next step is to open a window in your webbrowser and type `http://localhost:3000/ ` this will get you to the home page and allow you to use the app
+- Run `bin/rails server` and open `http://localhost:3000/` in your browser
+- You can log in with `luffy@example.com` and `local-only-password`, or register
 
 ### Run tests
 
-- To run the test please type `rpsec --format documentation`
+- Run `bundle exec rspec --format documentation`
 
 ### Deployment
 
-> In order to deploy this app to Heroku follow the steps below
-
-- First you need to install the Heroku CLI (stands for Command Line) by following [this link](https://devcenter.heroku.com/articles/heroku-cli)
-- After successfully installing the Heroku CLI you need to run this command ` heroku create`
-- Verify your heroku git remote was created by running `git remote`. You should see `heroku` as one of your remotes.
-- Run `git push heroku master`. This will deploy the master branch of your git repository to Heroku.
-- If you get a successfull message after Heroku finishing deploying, you're goog to go! you can open your brower with `heroku open`
-- If you probably get a notice error. Is because you need to create the database and tables on Heroku's server you can do that by typing
-- ` heroku run rails db:migrate`
-- `heroku run rails db:seed`
+- The `Dockerfile` runs the app on Vercel or any other container host
+- Set `SECRET_KEY_BASE` to a long random text and `DATABASE_URL` to a PostgreSQL database
+- When the server starts, it creates or updates the tables and adds the example articles to an empty database
 
 ## Authors
 
