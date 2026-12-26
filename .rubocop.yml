@@ -5,6 +5,7 @@ AllCops:
     - 'bin/*'
     - 'config/**/*'
     - 'Rakefile'
+    - 'vendor/**/*'
 
   DisplayCopNames: true
 
