@@ -1,6 +1,5 @@
-<% if current_user.is_a?(User) %>
-    <%= link_to 'Show', article %>
-    <%= link_to 'Edit', edit_article_path(article) %>
-    <%= link_to 'Destroy', article, method: :delete, data: { confirm: 'Are you sure?' } %>
-    <%= like_or_dislike_btn(article) %>
+<%= like_or_dislike_btn(article) %>
+<% if article.author_id == current_user.id %>
+  <%= link_to 'Edit', edit_article_path(article) %>
+  <%= link_to 'Destroy', article, method: :delete, data: { confirm: 'Are you sure?' } %>
 <% end %>

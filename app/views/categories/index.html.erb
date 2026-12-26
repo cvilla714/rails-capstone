@@ -1,32 +1,29 @@
 <div class="container">
-<p id="notice"><%= notice %></p>
+  <h1 class="text-center text-white">Categories</h1>
 
-
-<h1 class="text-center text-primary">Categories</h1>
-
-<table  class="table main">
-  <thead class="thead-dark text-center">
-    <tr>
-      <th>Name</th>
-      <th>Priority</th>
-      <th colspan="3"></th>
-    </tr>
-  </thead>
-
-  <tbody class="text-center">
-    <% @categories.each do |category| %>
+  <table class="table main text-center">
+    <thead class="thead-dark">
       <tr>
-        <td><%= category.name %></td>
-        <td><%= category.priority %></td>
-        <td><%= link_to 'Show', category %></td>
-        <td><%= link_to 'Edit', edit_category_path(category) %></td>
-        <td><%= link_to 'Destroy', category, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <th>Name</th>
+        <th>Priority</th>
+        <th><span class="sr-only">Actions</span></th>
       </tr>
-    <% end %>
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      <% @categories.each do |category| %>
+        <tr>
+          <td><%= link_to category.name, category %></td>
+          <td><%= category.priority %></td>
+          <td>
+            <% if user_signed_in? && category.creator_id == current_user.id %>
+              <%= link_to 'Edit', edit_category_path(category) %>
+              <%= link_to 'Destroy', category, method: :delete, data: { confirm: 'Are you sure?' } %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
 
-<br>
-
-<%= link_to 'New Category', new_category_path,class:"btn btn-info btn-block" %>
+  <%= link_to 'New Category', new_category_path, class: "btn btn-info btn-block" %>
 </div>

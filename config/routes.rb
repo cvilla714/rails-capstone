@@ -1,10 +1,9 @@
 Rails.application.routes.draw do
-  resources :categories 
-  resources :users,except:[:delete]
-  devise_for :users,path: '',path_names: { sign_up: 'register', sign_in: 'login', sign_out: 'logout'}
+  devise_for :users, path: '', path_names: { sign_up: 'register', sign_in: 'login', sign_out: 'logout' }
+  resources :users, only: [:index]
+  resources :categories
   resources :articles do
-    resources :likes, only: [:create, :destroy]
+    resources :likes, only: %i[create destroy]
   end
-  root to: "articles#index"
-  # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
+  root to: 'articles#index'
 end
